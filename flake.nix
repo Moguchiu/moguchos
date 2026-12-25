@@ -7,6 +7,7 @@
     #nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
     #nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    
     home-manager = {
       #url = "github:nix-community/home-manager/release-25.05";
       #url = "github:nix-community/home-manager/master";
@@ -14,14 +15,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     #hyprland.url = "github:hyprwm/Hyprland";
+    
     stylix = {
       url = "github:danth/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
     fine-cmdline = {
       url = "github:VonHeikemen/fine-cmdline.nvim";
       flake = false;
     };
+    
+    flea.url = "github:thisisgm/flea";
+    
     #nix-proton-cachyos.url = "github:kimjongbing/nix-proton-cachyos";
     /*pyprland = {
       url = "github:hyprland-community/pyprland";
@@ -60,6 +66,7 @@
     #durdraw,
     #hyprsettings,
     zen-browser,
+    flea,
     ... 
     }@inputs:
     let
@@ -84,12 +91,14 @@
                 #quickshell.packages."${system}".default
                 #durdraw.packages.${system}.default
                 #inputs.zen-browser.packages.${system}.default
-               
-               ];
+                ];
             }  
+            
             inputs.stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager
+            
             #hyprsettings.nixosModules.default
+            
             {
               #programs.hyprsettings.enable = true;
               home-manager.extraSpecialArgs = {
@@ -100,6 +109,11 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "backup";
+              home-manager.sharedModules = [
+               
+               inputs.flea.homeManagerModules.default
+
+              ];
               home-manager.users.${username} = import ./hosts/${host}/home.nix;
             }
             

@@ -75,6 +75,21 @@ in
     };
   };
 
+  xdg.terminal-exec = {
+   enable = true;
+   settings = {
+    default = [ "kitty.desktop" ]; # ← укажите ваш терминал
+   };
+  };
+
+  /*xdg.mimeApps = {
+   enable = true;
+   defaultApplications = {
+    "application/vnd.appimage" = "appimage-run.desktop";
+    "text/plain" = "neovide.desktop";
+   };
+  };*/
+
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
       autoconnect = [ "qemu:///system" ];
@@ -87,6 +102,7 @@ in
   stylix.targets.rofi.enable = false;
   stylix.targets.hyprland.enable = false;
   stylix.targets.zen-browser.enable = false;
+  stylix.targets.gtk.enable = true;
   #stylix.targets.foot.enable = true;
   gtk = {
     iconTheme = {
@@ -115,6 +131,8 @@ in
     icon_theme = "Gruvbox-Plus-Dark"
   '';
   };
+
+
 
   # Scripts
   home.packages = [
@@ -166,15 +184,25 @@ in
 
 
   programs = {
+ 
+   flea = {
+    enable = true;
+    # Опционально: сделать Flea файловым менеджером по умолчанию и/или
+    # использовать его для диалогов открытия/сохранения.
+    portalEnable = true;
+    fileManager1Enable = true;
     
-   superfile = {
+   };
+  
+    
+   /*superfile = {
      enable = true;
        settings = {
         theme = "gruvbox-dark-hard";
         default_sort_type = 0;
         transparent_background = true;
       };
-    };
+    };*/
    obs-studio = {
     enable = true;
 

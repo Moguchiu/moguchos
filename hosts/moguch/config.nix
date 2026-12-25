@@ -37,7 +37,10 @@ in
     {
       
     }
-  ];*/
+    ];*/
+    extraModulePackages = [
+     config.boot.kernelPackages.lenovo-legion-module
+    ];
     kernelParams = [
      # Отключает ASPM для драйвера MediaTek MT7921e (MT7922)
     "mt7921e.disable_aspm=Y"
@@ -57,25 +60,25 @@ in
   #powerManagement.enable = false;
   #tlp
   services = {
-    power-profiles-daemon.enable = false;
+    power-profiles-daemon.enable = true;
     
     #mullvad-vpn.enable = false;
     /*openvpn.servers = {
      protonVPN  = { config = '' config /home/moguch/moguchos/VPN/nl-free-14.protonvpn.udp.ovpn ''; };
     };*/
     
-    auto-cpufreq = {
+    /*auto-cpufreq = {
       enable = false;
        
-    };
+    };*/
 
-    scx = {
+    scx-loader = {
      enable = true;
      package = pkgs.scx.rustscheds;
      # Рекомендуемые планировщики:
      # - scx_bpfland: для отзывчивого десктопа
      # - scx_lavd: для игр (устраняет микрофризы)[reference:4]
-     scheduler = "scx_bpfland";
+     config.default_sched = "scx_bpfland";
      #extraArgs = [ "--autopower" ];
     };
    
@@ -90,7 +93,7 @@ in
      useStockConfig = true;
     };*/
 
-     tlp = {
+    /* tlp = {
       enable = false;
       settings = {
              
@@ -113,8 +116,9 @@ in
        STOP_CHARGE_THRESH_BAT1 = 1; 
 
       };
-    };
+    };*/
    };
+   
    #Sleep
    systemd.sleep.settings.Sleep = {
      AllowSuspend = "no";
@@ -242,6 +246,9 @@ in
     # make sure to also set the portal package, so that they are in sync
     #portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
    #};
+   
+      
+
    nh = {
     enable = true;
     flake = "/home/moguch/moguchos";
@@ -254,6 +261,9 @@ in
       extraPkgs = pkgs: with pkgs; [
         icu
         libxcrypt-legacy
+        libdecor
+        vulkan-loader
+        SDL2
         # Добавьте сюда другие необходимые библиотеки
       ];
      };
@@ -367,13 +377,13 @@ in
       ];
     };
     gamemode.enable = true;
-    thunar = {
+    /*thunar = {
       enable = true;
       plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
       ];
-    };
+    };*/
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -414,7 +424,10 @@ in
     
 
     # 🧰 Системные утилиты
-    
+   
+    lenovo-legion              # Вроде должно работать для настройки легиона
+    libdecor
+    vulkan-loader
     xdg-utils                 # Приложения по умолчанию 
     lm_sensors                 # Мониторинг температуры и сенсоров
     unzip                      # Распаковка .zip
@@ -457,6 +470,8 @@ in
     ntfs3g                     # Поддержка NTFS штук
 
     # 🎨 UI / Desktop утилиты
+    mpv                         # Плеер медия
+    vlc                         # Плеер видеоj
     #lxqt.lxqt-policykit        # Политика авторизации LXQt (интеграция pkexec)
     #bibata-cursors
     hyprpolkitagent             # авторизация (polikit)
@@ -470,15 +485,16 @@ in
     #awww                       # Анимированная смена обоев
     file-roller                # Графический архиватор
     imv                        # Просмотр изображений
-    #mpv                        # Медиаплеер
     pavucontrol                # Графическое управление звуком (PulseAudio)
-    tuigreet            # Консольный логин-менеджер
+    tuigreet                   # Консольный логин-менеджер
     ddcutil                    # Инструмент для чтения и управления параметрами монитора через DDC/CI (яркость, контрастность и другие настройки экранов).
     imagemagick                # Набор инструментов для конвертации, трансформации, аннотирования и генерации растровых изображений из командной строки.
     pastel                     # Цвет и всякие штуки с ним
     #ashell                     # Bar?
     easyeffects
     p7zip
+    lf                         # легковесный tui файловый менеджер
+    #krusader                  # Файловый менеджер типа командера
 
 
     # 🎮 Игры и графика
@@ -578,6 +594,8 @@ in
     # 🖥️ Мониторинг и прочее
     nvidia-system-monitor-qt   # Мониторинг для NVIDIA
     inxi                       # Подробная инфа о системе
+    glib                       # C библиотеки
+    glibc
     #scarab                     # Лаунчер с TUI-интерфейсом для Hollow knight
     
     # Icons
@@ -600,7 +618,7 @@ in
     kdePackages.qtmultimedia
     #libsForQt5.qt5.qtmultimedia
     #libsForQt5.qt5ct
-    glibc
+    #glibc
     gccNGPackages_15.libstdcxx
   ];
 
@@ -610,7 +628,7 @@ in
       noto-fonts-cjk-sans
       noto-fonts 
       liberation_ttf 
-      dejavu_fonts 
+      #dejavu_fonts 
       font-awesome
       material-symbols
       nerd-fonts.jetbrains-mono
@@ -636,8 +654,9 @@ in
     extraPortals = myPortals;
     configPackages = myPortals;
   };
-
   
+   
+
   # Services to start
   services = {
     upower.enable = true;
@@ -695,7 +714,7 @@ in
       alsa.support32Bit = true;
       pulse.enable = true;
       wireplumber.enable = true;
-      jack.enable = true;
+      #jack.enable = true;
     };
     #Thunderbolt
     hardware.bolt.enable = true;
@@ -738,13 +757,15 @@ in
       "https://nix-community.cachix.org"
       "https://hyprland.cachix.org"
       ];
-       trusted-substituters = [
+      /* trusted-substituters = [
        "https://hyprland.cachix.org"
-       ];
-      trusted-public-keys = [
+       "https://nix-community.cachix.org"
+       ];*/
+      trusted-public-keys = lib.mkForce [
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
 
       auto-optimise-store = true;
@@ -755,16 +776,17 @@ in
     };
   };
 
-  programs.nix-ld.enable = true;
-  /*programs.nix-ld.libraries = with pkgs; [
+  programs.nix-ld = {
+   enable = true;
+   libraries = with pkgs; [
     # Системные и basic
-    stdenv.cc.cc icu glib zlib openssl expat systemd file xz
+    stdenv.cc.cc icu glib zlib openssl expat systemd file xz vulkan-loader
 
     # X11 / Wayland
     libxkbcommon libX11 libxcb
     libxcomposite libxtst libxrandr libxext
     libxfixes libxinerama libxcursor libxrender
-    libxdamage libxshmfence libxxf86vm
+    libxdamage libxshmfence libxxf86vm libxscrnsaver
     wayland wayland-protocols mesa libGL libGLU libva libvdpau
     pixman cairo freetype fontconfig pango gdk-pixbuf atk
 
@@ -781,9 +803,9 @@ in
     gtk3 gtk4 pango
 
     # Прочие утилиты
-    libxi libsm libice libcap libusb1 libidn tbb nspr nss cups libudev0-shim
-  ];*/    
-
+    libxi libsm libice libcap libusb1 libidn tbb nspr nss cups libudev0-shim libdecor
+   ];    
+  };
 
   # Nvidia
   
@@ -838,8 +860,8 @@ in
     nvidiaSettings = true;
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-    #package = config.boot.kernelPackages.nvidiaPackages.beta;
+    #package = config.boot.kernelPackages.nvidiaPackages.stabel;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
 
     prime = {
         sync.enable = true;

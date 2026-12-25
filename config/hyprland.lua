@@ -50,7 +50,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "kitty"
-local fileManager = "thunar"
+local fileManager = "flea"
 local menu        = "rofi-launcher"
 local browser     = "zen-twilight"
 
@@ -373,7 +373,7 @@ hl.config({
     },
     cursor = {
         sync_gsettings_theme = true;
-        no_hardware_cursors = false;
+        no_hardware_cursors = true;
       };
     })
 
