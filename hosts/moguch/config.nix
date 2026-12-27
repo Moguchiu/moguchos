@@ -377,13 +377,14 @@ in
       ];
     };
     gamemode.enable = true;
-    /*thunar = {
+    thunar = {
       enable = true;
       plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
       ];
-    };*/
+    };
+    xfconf.enable = true;
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -604,8 +605,8 @@ in
     kdePackages.qtstyleplugin-kvantum  #SVG-based Qt5 theme engine plus a config tool and extra themes
     haskellPackages.svg-icons         
     */
-    lsfg-vk                     #Для lossless scaling fg
-    lsfg-vk-ui
+    #lsfg-vk                     #Для lossless scaling fg
+    #lsfg-vk-ui
 
     qt6.qtbase
     qt6.qt3d

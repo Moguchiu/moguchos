@@ -78,17 +78,18 @@ in
   xdg.terminal-exec = {
    enable = true;
    settings = {
-    default = [ "kitty.desktop" ]; # ← укажите ваш терминал
+    default = [ "foot.desktop" ]; # ← укажите ваш терминал
    };
   };
 
-  /*xdg.mimeApps = {
+  xdg.mimeApps = {
    enable = true;
    defaultApplications = {
     "application/vnd.appimage" = "appimage-run.desktop";
     "text/plain" = "neovide.desktop";
+    "inode/directory" = "thunar.desktop";
    };
-  };*/
+  };
 
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
@@ -185,14 +186,14 @@ in
 
   programs = {
  
-   flea = {
+  /* flea = {
     enable = true;
     # Опционально: сделать Flea файловым менеджером по умолчанию и/или
     # использовать его для диалогов открытия/сохранения.
     portalEnable = true;
     fileManager1Enable = true;
     
-   };
+   };*/
   
     
    /*superfile = {
@@ -207,11 +208,11 @@ in
     enable = true;
 
     # optional Nvidia hardware acceleration
-    package = (
+    /*package = (
       pkgs.obs-studio.override {
         cudaSupport = true;
       }
-    );
+    );*/
 
     plugins = with pkgs.obs-studio-plugins; [
       wlrobs
@@ -231,8 +232,22 @@ in
         vim_keys = true;
       };
     };
-    kitty = {
-      enable = true;
+   
+   foot = {
+   enable = true;
+   settings = {
+    main = {
+      #font = "JetBrainsMono Nerd Font:size=12";
+      pad = "15x15";
+      
+    };
+    mouse.hide-when-typing = "yes"; 
+   };
+   };
+
+
+   kitty = {
+      enable = false;
       package = pkgs.kitty;
       settings = {
         scrollback_lines = 2000;

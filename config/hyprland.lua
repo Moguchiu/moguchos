@@ -1,3 +1,5 @@
+
+
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
@@ -49,7 +51,7 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "kitty"
+local terminal    = "foot"
 local fileManager = "flea"
 local menu        = "rofi-launcher"
 local browser     = "zen-twilight"
@@ -102,6 +104,8 @@ end)
 -----------------------
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
+
+
 hl.config({
     general = {
         gaps_in  = 2,
@@ -123,7 +127,11 @@ hl.config({
         layout = "dwindle",
     },
 
+   
     decoration = {
+
+        --screen_shader = "~/moguchos/config/shader/crt.frag",        
+
         rounding       = 0,
         rounding_power = 2,
 
@@ -146,6 +154,7 @@ hl.config({
             vibrancy  = 0.1696,
         },
     },
+    
 ---------------
 ---- INPUT ----
 ---------------
@@ -396,7 +405,7 @@ hl.config({
 ----------------
 
 hl.config({
-    misc = {
+    misc = {       
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
         mouse_move_enables_dpms = true,
@@ -443,7 +452,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("easyeffects", { workspace = "1 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("pavucontrol", { workspace = "1 silent" }))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("kitty btop", { workspace = "1 silent" }))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("foot btop", { workspace = "1 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(browser, { workspace = "2 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("obsidian", { workspace = "3 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("Telegram", { workspace = "4 silent" }))

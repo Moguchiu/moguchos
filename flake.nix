@@ -26,8 +26,10 @@
       flake = false;
     };
     
-    flea.url = "github:thisisgm/flea";
+    #flea.url = "github:thisisgm/flea";
     
+    hyprCRT-shader.url = "github:LordHerdier/hyprCRT-shader";
+
     #nix-proton-cachyos.url = "github:kimjongbing/nix-proton-cachyos";
     /*pyprland = {
       url = "github:hyprland-community/pyprland";
@@ -66,7 +68,7 @@
     #durdraw,
     #hyprsettings,
     zen-browser,
-    flea,
+    #flea,
     ... 
     }@inputs:
     let
@@ -111,7 +113,7 @@
               home-manager.backupFileExtension = "backup";
               home-manager.sharedModules = [
                
-               inputs.flea.homeManagerModules.default
+               #inputs.flea.homeManagerModules.default
 
               ];
               home-manager.users.${username} = import ./hosts/${host}/home.nix;

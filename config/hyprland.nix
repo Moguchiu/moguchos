@@ -1,8 +1,10 @@
 {
   lib,
   username,
+  inputs,
   host,
   config,
+  pkgs,
   ...
 }:
 
@@ -12,46 +14,37 @@ let
     terminal
     extraMonitorSettings
     keyboardLayout
-    ;
-in
+  ;
+  #crtShader = "${inputs.hyprCRT-shader.packages.${pkgs.stdenv.hostPlatform.system}.default}/share/hyprCRT/crt.frag";
+  #crtShader = "~/moguchos/config/shader/common.frag";
+
+  in
 with lib;
 {
 
-  home.packages = with pkgs; [
-    # Указываем путь к собранному бинарнику
-    # Замените /path/to/ на ваш реальный путь
-    (pkgs.writeShellScriptBin "hypr-crt-control" ''
-      exec ./shader/hyprland-crt-shader "$@"
-    '')
-  ];
-
+  
   systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "lua"; # Важно! Указываем, что используем Lua
-
-    # Добавляем наш шейдер и настройки через extraLuaFiles
+    
+    /*configType = "lua";
     extraLuaFiles = {
       "crt-shader" = {
-        autoLoad = true; # Файл будет загружен автоматически
+        autoLoad = true;
         content = ''
-          -- Указываем путь к шейдеру. 
-          -- Hyprland будет искать его по этому пути.
           hl.config({
             decoration = {
-              screen_shader = "./shader/crt.frag"
+              screen_shader = "${crtShader}",
             },
             debug = {
-              damage_tracking = 0
+              vfr = false,
+              damage_tracking = 0,
             },
-            misc = {
-              vfr = false
-            }
+        
           })
         '';
-      };
-    };
-
+      };    
+    };*/
 
     xwayland.enable = true;
     systemd.enable = true;

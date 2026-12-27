@@ -14,7 +14,9 @@ in
       isNormalUser = true;
       description = "${gitUsername}";
       extraGroups = [
-        "audio" 
+        "audio"
+        "video"
+        "render"
         "networkmanager"
         "wheel"
         "libvirtd"
