@@ -91,11 +91,11 @@ in
    };
   };
 
- #Thunar terminal
+ /*#Thunar terminal
   xdg.configFile."xfce4/helpers.rc".text = ''
     TerminalEmulator = ghostty
     TerminalEmulatorDismissed = true
-   '';
+   '';*/
 
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
@@ -110,7 +110,6 @@ in
   stylix.targets.hyprland.enable = false;
   stylix.targets.zen-browser.enable = false;
   stylix.targets.gtk.enable = true;
-  #stylix.targets.foot.enable = true;
   gtk = {
     iconTheme = {
       name = "Gruvbox-Plus-Dark";

@@ -24,6 +24,7 @@ in
         "lp"
         "input" 
         "disk"
+        "docker"
       ];
       shell = pkgs.zsh;
       ignoreShellProgramCheck = true;
