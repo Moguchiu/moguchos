@@ -91,11 +91,11 @@ in
    };
   };
 
- /* #Thunar terminal
+ #Thunar terminal
   xdg.configFile."xfce4/helpers.rc".text = ''
-    TerminalEmulator=foot
-    TerminalEmulatorDismissed=true
-   '';*/
+    TerminalEmulator = ghostty
+    TerminalEmulatorDismissed = true
+   '';
 
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
@@ -242,7 +242,7 @@ in
   ghostty = {
    enable = true;
    settings = {
-    theme = "Gruvbox Dark";
+    theme = "Gruvbox Material Dark";
     #background-opacity = 0.95;
    };
   };

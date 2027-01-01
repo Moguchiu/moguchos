@@ -452,7 +452,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("easyeffects", { workspace = "1 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("pavucontrol", { workspace = "1 silent" }))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty btop", { workspace = "1 silent" }))
+-- hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty btop", { workspace = "1 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(browser, { workspace = "2 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("obsidian", { workspace = "3 silent" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("Telegram", { workspace = "4 silent" }))
