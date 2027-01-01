@@ -74,7 +74,7 @@ in
 
     scx-loader = {
      enable = true;
-     package = pkgs.scx.rustscheds;
+     schedsPackages = [ pkgs.scx.rustscheds ];
      # Рекомендуемые планировщики:
      # - scx_bpfland: для отзывчивого десктопа
      # - scx_lavd: для игр (устраняет микрофризы)[reference:4]

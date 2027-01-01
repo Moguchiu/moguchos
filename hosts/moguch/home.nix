@@ -18,7 +18,7 @@ in
   # Import Program Configurations
   imports = [
     ../../config/emoji.nix
-    ../../config/fastfetch
+    #../../config/fastfetch
     ../../config/hyprland.nix
     ../../config/neovim.nix
     ../../config/rofi/rofi.nix
@@ -78,7 +78,7 @@ in
   xdg.terminal-exec = {
    enable = true;
    settings = {
-    default = [ "foot.desktop" ]; # ← укажите ваш терминал
+    default = [ "ghostty.desktop" ]; # ← укажите ваш терминал
    };
   };
 
@@ -91,11 +91,11 @@ in
    };
   };
 
-  #Thunar terminal
+ /* #Thunar terminal
   xdg.configFile."xfce4/helpers.rc".text = ''
     TerminalEmulator=foot
     TerminalEmulatorDismissed=true
-   '';
+   '';*/
 
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
@@ -239,7 +239,15 @@ in
       };
     };
    
-   foot = {
+  programs.ghostty = {
+   enable = true;
+   settings = {
+    theme = "Gruvbox Dark";
+    #background-opacity = 0.95;
+   };
+  };
+
+  /*foot = {
    enable = true;
    settings = {
     main = {
@@ -249,7 +257,7 @@ in
     };
     mouse.hide-when-typing = "yes"; 
    };
-   };
+   };*/
 
 
    /*kitty = {

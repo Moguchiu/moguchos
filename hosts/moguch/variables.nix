@@ -11,7 +11,7 @@
 
   # Program Options
   browser = "zen"; # Set Default Browser (google-chrome-stable for google-chrome)
-  terminal = "foot"; # Set Default System Terminal
+  terminal = "ghostty"; # Set Default System Terminal
   keyboardLayout = "us,ru";
   locale = "en_US.UTF-8";
   localeT = "ru_RU.UTF-8";
