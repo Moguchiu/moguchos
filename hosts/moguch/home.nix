@@ -239,7 +239,7 @@ in
       };
     };
    
-  programs.ghostty = {
+  ghostty = {
    enable = true;
    settings = {
     theme = "Gruvbox Dark";
