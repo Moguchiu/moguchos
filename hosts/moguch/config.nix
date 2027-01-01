@@ -419,6 +419,7 @@ in
     libpng
     gtk3
     SDL2
+    xfce4-exo
     
     # 🌐 Браузеры и интернет
     #vivaldi
