@@ -38,14 +38,14 @@ in
       
     }
     ];*/
-    extraModulePackages = [
-     config.boot.kernelPackages.lenovo-legion-module
+    /*extraModulePackages = [
+     #config.boot.kernelPackages.lenovo-legion-module
     ];
     kernelParams = [
      # Отключает ASPM для драйвера MediaTek MT7921e (MT7922)
-    "mt7921e.disable_aspm=Y"
+    #"mt7921e.disable_aspm=Y"
     #"amd_pstate=active"
-    ];
+    ];*/
     # Bootloader.
     #loader.timeout = 1;
     loader.systemd-boot.enable = true;
@@ -418,6 +418,7 @@ in
     fish                       # Friendly Interactive SHell — альтернативная оболочка с удобным автодополнением, синтаксисом и поиском по истории.
     libpng
     gtk3
+    SDL2
     
     # 🌐 Браузеры и интернет
     #vivaldi
@@ -426,7 +427,7 @@ in
 
     # 🧰 Системные утилиты
    
-    lenovo-legion              # Вроде должно работать для настройки легиона
+    #lenovo-legion              # Вроде должно работать для настройки легиона
     libdecor
     vulkan-loader
     xdg-utils                 # Приложения по умолчанию 
@@ -496,6 +497,7 @@ in
     p7zip
     lf                         # легковесный tui файловый менеджер
     #krusader                  # Файловый менеджер типа командера
+    docker                     # Open source project to pack, ship and run any application as a lightweight container
 
 
     # 🎮 Игры и графика
@@ -664,11 +666,11 @@ in
     dbus.enable = true;     # Simple interprocess messaging system
     seatd.enable = true;    # важно для wayland
     xserver.enable = false;
-    blendfarm = {           #Для Blender что-то там совместный рендеринг 
+    /*blendfarm = {           #Для Blender что-то там совместный рендеринг 
      enable = true ;
      openFirewall = true;
      #blenderPackage = pkgs.blender;
-    };
+    };*/
 
     greetd = {
       enable = true;

@@ -52,7 +52,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "foot"
-local fileManager = "flea"
+local fileManager = "thunar"
 local menu        = "rofi-launcher"
 local browser     = "zen-twilight"
 

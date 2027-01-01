@@ -91,6 +91,12 @@ in
    };
   };
 
+  #Thunar terminal
+  xdg.configFile."xfce4/helpers.rc".text = ''
+    TerminalEmulator=foot
+    TerminalEmulatorDismissed=true
+   '';
+
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
       autoconnect = [ "qemu:///system" ];
@@ -246,7 +252,7 @@ in
    };
 
 
-   kitty = {
+   /*kitty = {
       enable = false;
       package = pkgs.kitty;
       settings = {
@@ -261,22 +267,9 @@ in
         active_tab_font_style   bold
         inactive_tab_font_style bold
       '';
-    };
-   /*foot = {
-    enable = true;
-    settings = {
-     
-    cursor = {
-      style = "beam";
-      blink = "yes";
-    };
-
-    mouse = {
-      hide-when-typing = "yes";
-    };
-   };
-   };*/
-    zellij= {
+    };*/
+  
+    /*zellij= {
       enable = false;
       package = pkgs.zellij;
       enableZshIntegration = true;
@@ -284,7 +277,8 @@ in
        theme = "gruvbox-dark";
        show_startup_tips = false;
       };
-    };
+    };*/
+
      /*starship = {
             enable = true;
             package = pkgs.starship;

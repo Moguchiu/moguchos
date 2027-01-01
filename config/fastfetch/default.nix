@@ -20,7 +20,8 @@
 
       logo = {
         source = ./nix.png;
-        type = "kitty-direct";
+        #type = "kitty-direct";
+        type = "foot-direct";
         height = 15;
         width = 30;
         padding = {
